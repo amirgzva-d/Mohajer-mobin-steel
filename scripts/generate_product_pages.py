@@ -478,10 +478,6 @@ def render(product: dict) -> str:
   <meta property="og:image:alt" content="{esc(product['fa'])} — فولاد مهاجر مبین">
   <meta property="og:locale" content="fa_IR">
   <meta property="og:locale:alternate" content="en_US">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{esc(title)}">
-  <meta name="twitter:description" content="{esc(description)}">
-  <meta name="twitter:image" content="{esc(product['image'])}">
   <link rel="icon" href="../../48.png">
   <link rel="stylesheet" href="../product-page.css?v=20260811">
   <script type="application/ld+json">{schema_for(product)}</script>
