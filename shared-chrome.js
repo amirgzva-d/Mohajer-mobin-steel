@@ -70,6 +70,32 @@
       oldFooters.slice(1).forEach(function (node) { node.remove(); });
     } else document.body.insertAdjacentHTML('beforeend', footerHtml);
 
+    // The Contact view has its own complete contact details; do not show the shared footer there.
+    var contactView = document.getElementById('contactView');
+    var sharedFooter = document.getElementById('mainFooter');
+    function syncContactFooterVisibility() {
+      if (!contactView || !sharedFooter) return;
+      var contactIsVisible = window.getComputedStyle(contactView).display !== 'none' &&
+        contactView.getAttribute('aria-hidden') !== 'true';
+      sharedFooter.hidden = contactIsVisible;
+      sharedFooter.style.display = contactIsVisible ? 'none' : '';
+    }
+    if (contactView && sharedFooter) {
+      syncContactFooterVisibility();
+      var contactViewObserver = new MutationObserver(syncContactFooterVisibility);
+      contactViewObserver.observe(contactView, {
+        attributes: true,
+        attributeFilter: ['style', 'class', 'hidden', 'aria-hidden']
+      });
+      // Also cover view switches implemented by changing a parent container.
+      if (contactView.parentElement) {
+        contactViewObserver.observe(contactView.parentElement, {
+          attributes: true,
+          attributeFilter: ['style', 'class', 'hidden']
+        });
+      }
+    }
+
     var menuButton = document.getElementById('mobileMenuBtn');
     var nav = document.getElementById('navLinks');
     if (menuButton && nav) {
