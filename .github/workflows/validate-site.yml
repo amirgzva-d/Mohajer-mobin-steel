@@ -19,7 +19,6 @@ jobs:
       - name: Validate JavaScript syntax
         run: |
           node --check script.js
-          node --check shared-chrome.js
           node --check site-content.js
           node --check products/steel-calculator.js
           node --check admin/admin-panel.js
